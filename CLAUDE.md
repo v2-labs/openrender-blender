@@ -52,17 +52,22 @@ They read this section before every stage.
 - Before designing, read the constitution, this file, the spec's issue body, and its draft in
   `/Volumes/Projects/Development/CLI/openrender-worktrees/blender-integration-drafts/openrender-blender/`
   (the drafts may hold open questions the issue body does not).
-- Ask, don't guess. Every open decision goes to the maintainer as a question with 2–4 options, the
-  recommended one first, each with its consequence. This applies above all in specify, clarify, plan, tasks and
-  analyze.
+- **Always ask, never guess**, in every communication: with the maintainer, with other sessions and with
+  agents. When a fact, a decision or an intent is unknown or ambiguous, ask; never fill the gap with an
+  assumption. Every open decision goes to the maintainer as a question with 2–4 options, the recommended one
+  first, each with its consequence. This applies above all in specify, clarify, plan, tasks and analyze.
 - **Commits:** commit on the spec branch, in the maintainer's name (the checkout's git identity). Commit at
   the end of every stage, and at the end of every `tasks.md` phase in implement and converge. **Never commit to
   `main` or to a release branch.** Never push to them, rebase them or rewrite their history.
 - **Messages:** clean and concise, matching the history: a `type: summary` subject (`docs:`, `feat:`, `fix:`,
   `test:`, `refactor:`, `chore:`) and a body of at most 72 columns that says only what the commit changes.
   **No header or footer of any kind** (no `Co-Authored-By`, no `Claude-Session`, no "Generated with"). The one
-  allowed footer is `Closes #N`, for an issue that commit closes. Otherwise check every draft for closing
-  keywords:
+  allowed footer is `Closes #N`, for an issue that commit closes:
+  - stage and phase commits carry no footer;
+  - the final commit at the end of converge ends with a `Closes #N` line for the spec's own issue and for every
+    other issue the spec resolves;
+  - a fix commit that resolves a bug carries that bug's `Closes #N`.
+  Nowhere else may a message use a closing keyword. Check every draft:
   `grep -niE "(fix|close|resolve)[a-z]* *#[0-9]" msg.txt`.
 - **Pull request:** after converge, make the final commit, push the spec branch and open a pull request against
   `main` in the maintainer's name. The body is short, with a `Closes #N` line for every issue it resolves, the

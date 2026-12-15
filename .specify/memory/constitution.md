@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report:
-Version change: (template) → 1.0.0 (first ratified constitution)
+Version change: (template) → 1.0.0 (first ratified constitution; not yet merged, so amended in place)
 Modified principles: None (all new)
 Added sections: Core Principles I–IX, Technology and Quality Constraints, Development Workflow, Governance
 Removed sections: None
@@ -166,6 +166,8 @@ Development-only tools (section "Technology and Quality Constraints") are never 
 
 - **Spec-kit stages:** specify → clarify → plan → tasks → analyze → implement → converge. The checklist stage
   is not run unless the maintainer asks for it.
+- **Always ask, never guess**, in every communication (the maintainer, other sessions, agents): an unknown
+  or ambiguous fact, decision or intent is asked about, never assumed.
 - **Decisions belong to the maintainer.** Every open decision goes to the maintainer as a question, with the
   recommended option first and the consequence of each option, above all in specify, clarify, plan, tasks and
   analyze. An unknown decision is never guessed.
@@ -177,7 +179,8 @@ Development-only tools (section "Technology and Quality Constraints") are never 
   stage and at the end of every `tasks.md` phase in implement and converge. Nothing is ever committed to `main`
   or to a release branch. Messages follow the repository's style (`type: summary`, a concise body, lines of at
   most 72 columns). They carry no header or footer of any kind, except a `Closes #N` line for an issue that
-  commit closes.
+  commit closes: stage and phase commits carry none, and the final converge commit carries the spec's own
+  issue and every other issue the spec resolves.
 - **Pull request:** after converge, the final commit is made and a pull request is opened against `main` in
   the maintainer's name. Its body has a `Closes #N` line for every issue it resolves, the spec's own included.
   The maintainer reviews, adjusts and merges. CI must be green, and the macOS result reported.
