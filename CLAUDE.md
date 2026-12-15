@@ -9,8 +9,8 @@ the constitution.
 
 ## Status
 
-The repository holds the constitution and the spec-kit setup. No code yet. The specs are the issues #1 to #10
-(`Spec 001` ... `Spec 010`) on the Blender Roadmap project (v2-labs project #2). Spec 001 (engine skeleton and
+The repository holds the constitution and the spec-kit setup. No code yet. The specs are the issues titled
+`Spec 001` ... `Spec 010` (#1 to #10) on the Blender Roadmap project (v2-labs project #2). Spec 001 (engine skeleton and
 F12 through RIB export) comes first.
 
 ## Architecture in one paragraph
@@ -40,13 +40,18 @@ They read this section before every stage.
 
 - Stages: specify → clarify → plan → tasks → analyze → implement → converge. **No checklist stage** unless the
   maintainer asks for one.
-- Work only inside the spec's worktree, `../openrender-blender-worktrees/0NN-<name>` on branch `0NN-<name>`,
-  created from the current `main`. Never edit the main checkout.
-- The spec number is the one its issue carries (issue #N is `Spec 0NN`). Pass it explicitly; never let
-  sequential numbering choose it. Before `specify`, check that every blocker of the issue is merged (GitHub's
-  "blocked by", including openRender issues). If one is not, stop and report.
+- Work only inside the spec's worktree, `/Volumes/Projects/Development/CLI/openrender-blender-worktrees/0NN-<name>`
+  on branch `0NN-<name>`. The coordinator creates both by hand from the current `main`
+  (`git worktree add ../openrender-blender-worktrees/0NN-<name> -b 0NN-<name> origin/main`, run in the main
+  checkout `/Volumes/Projects/Development/CLI/openrender-blender`). Never edit the main checkout.
+- The spec number comes from the issue's title, `Spec 0NN: ...`, **never from the issue number**: issues and
+  pull requests share GitHub's counter, so they drift apart after #10. Pass the number explicitly (the
+  `create-new-feature.sh --number 0NN --short-name <name>` form), and name the spec directory
+  `specs/0NN-<name>`. Never let sequential numbering choose it. Before `specify`, check that every blocker of
+  the issue is merged (GitHub's "blocked by", including openRender issues). If one is not, stop and report.
 - Before designing, read the constitution, this file, the spec's issue body, and its draft in
-  `../openrender-worktrees/blender-integration-drafts/openrender-blender/`.
+  `/Volumes/Projects/Development/CLI/openrender-worktrees/blender-integration-drafts/openrender-blender/`
+  (the drafts may hold open questions the issue body does not).
 - Ask, don't guess. Every open decision goes to the maintainer as a question with 2–4 options, the
   recommended one first, each with its consequence. This applies above all in specify, clarify, plan, tasks and
   analyze.
