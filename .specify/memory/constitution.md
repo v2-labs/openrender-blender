@@ -1,12 +1,14 @@
 <!--
 Sync Impact Report:
-Version change: (template) → 1.0.0 (first ratified constitution; not yet merged, so amended in place)
-Modified principles: None (all new)
-Added sections: Core Principles I–IX, Technology and Quality Constraints, Development Workflow, Governance
+Version change: 1.0.0 → 1.0.1 (PATCH: wording)
+Modified principles:
+  V. Blender Compatibility and Extension Conformance: Blender's temporary directory is an allowed write location
+  VI. Minimal Runtime Dependencies: one pure-Python source, optionally built as one package per platform
+Added sections: None
 Removed sections: None
 Templates requiring updates:
-  ✅ .specify/templates/plan-template.md (Constitution Check gates for I–IX; Python project structure)
-  ✅ .specify/templates/tasks-template.md (tests-first is mandatory, no longer optional)
+  ✅ .specify/templates/plan-template.md (no change needed)
+  ✅ .specify/templates/tasks-template.md (no change needed)
   ✅ .specify/templates/spec-template.md (no change needed)
 Follow-up TODOs: None
 -->
@@ -100,8 +102,8 @@ module, or anything outside its allowed dependency list (the standard library an
   `bl_idname` `OPENRENDER`, maintainer "Juvenal A. Silva Jr.", licence `SPDX:GPL-3.0-or-later`. The id is
   never changed.
 - Every release meets extensions.blender.org's rules: licence, platforms, declared permissions (files,
-  network) with their reasons, no bundled binaries, and nothing written outside the user's chosen paths and
-  Blender's extension user directory.
+  network) with their reasons, no bundled binaries, and nothing written outside the user's chosen paths,
+  Blender's extension user directory and Blender's temporary directory.
 - Only public, documented `bpy` API is used. Something that differs between supported Blender versions is
   isolated behind one adapter function with a test per version.
 - `register()`/`unregister()` are symmetric: unregistering leaves Blender as it found it.
@@ -109,7 +111,8 @@ module, or anything outside its allowed dependency list (the standard library an
 ### VI. Minimal Runtime Dependencies
 
 At runtime the add-on depends only on the Python standard library and Blender's own modules. No wheels are
-bundled and nothing is installed with pip. The extension is one pure-Python package for every platform.
+bundled and nothing is installed with pip. The extension is one pure-Python source for every platform; it may
+be built as one package per platform (`--split-platforms`), each holding the same pure-Python code.
 Development-only tools (section "Technology and Quality Constraints") are never shipped.
 
 ### VII. RenderMan Conformance and Deterministic Output
@@ -196,4 +199,4 @@ Development-only tools (section "Technology and Quality Constraints") are never 
   semantic versioning: MAJOR for a principle that is removed or redefined, MINOR for a new principle or a
   materially expanded one, PATCH for wording.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
+**Version**: 1.0.1 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-17
